@@ -1,0 +1,8 @@
+<suite name="Registration suite">
+    <test name="Registration">
+        <parameter name="browser" value="edge"/>
+        <classes>
+            <class name="com.eventhub.tests.RegistrationTests"/>
+        </classes>
+    </test>
+</suite>
