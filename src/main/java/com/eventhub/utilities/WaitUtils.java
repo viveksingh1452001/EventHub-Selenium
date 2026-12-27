@@ -1,6 +1,7 @@
 package com.eventhub.utilities;
 
 import com.eventhub.config.ConfigReader;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,8 +22,18 @@ public class WaitUtils {
         return wait.until(ExpectedConditions.visibilityOf(ele));
     }
 
-    public WebElement waitForClickability(WebElement ele){
-        return wait.until(ExpectedConditions.elementToBeClickable(ele));
+    public void waitForClickability(WebElement ele){
+        wait.until(d->{
+            try{
+                if(ele.isDisplayed() && ele.isEnabled()){
+                    ele.click();
+                    return true;
+                }
+                return false;
+            }catch (ElementClickInterceptedException e){
+                return false;
+            }
+        });
     }
 
     public boolean waitForUrl(String url){

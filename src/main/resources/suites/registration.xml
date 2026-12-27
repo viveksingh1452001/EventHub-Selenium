@@ -1,0 +1,8 @@
+<suite name="Registration suite" parallel="methods" thread-count="3">
+    <test name="Registration test">
+        <parameter name="browser" value="edge"/>
+        <classes>
+            <class name="com.eventhub.tests.RegistrationTests"/>
+        </classes>
+    </test>
+</suite>
