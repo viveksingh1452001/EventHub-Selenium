@@ -1,6 +1,7 @@
 package com.eventhub.base;
 
 import com.eventhub.utilities.WaitUtils;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -22,7 +23,10 @@ public class BasePage {
     }
 
     protected void click(WebElement ele){
-        wait.waitForClickability(ele).click();
+        wait.waitForVisibility(ele);
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].scrollIntoView({block:'center'});", ele);
+        wait.waitForClickability(ele);
     }
 
     public String getText(WebElement ele){

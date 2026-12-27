@@ -1,0 +1,8 @@
+<suite name="Login Suite" parallel="methods" thread-count="3">
+    <test name="Login Tests">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.eventhub.tests.LoginTests"/>
+        </classes>
+    </test>
+</suite>
