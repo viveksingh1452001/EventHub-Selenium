@@ -2,7 +2,10 @@ package com.eventhub.tests;
 
 import com.eventhub.base.BaseTest;
 import com.eventhub.config.ConfigReader;
+import com.eventhub.dataproviders.TestDataProvider;
 import com.eventhub.factory.DriverFactory;
+import com.eventhub.models.RegistrationData;
+import com.eventhub.pages.HomePage;
 import com.eventhub.pages.RegistrationPage;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -14,6 +17,14 @@ public class RegistrationTests extends BaseTest {
         RegistrationPage page = new RegistrationPage(DriverFactory.getDriver());
         page.goTo();
         return page;
+    }
+
+    @Test(groups={"smoke","regression"}, dataProvider = "validRegistrationData", dataProviderClass = TestDataProvider.class)
+    public void verifySuccessfulRegistration(RegistrationData data){
+        RegistrationPage page = openRegistrationPage();
+        page.registerUser(data.email(),data.password(),data.password());
+        HomePage homePage = new HomePage(DriverFactory.getDriver());
+        Assert.assertTrue(homePage.isUserLoggedIn(),"user not loggedIN");
     }
 
     @Test(groups = {"negative","regression"})
