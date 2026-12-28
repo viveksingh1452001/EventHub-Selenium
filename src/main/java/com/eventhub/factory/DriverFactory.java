@@ -13,7 +13,14 @@ public class DriverFactory {
     private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
     public static void initializeDriver(String browserName){
-        String browser = (browserName==null || browserName.isBlank())?ConfigReader.getProperty("browser"):browserName;
+        String browser = System.getProperty("browser");
+
+        if (browser == null || browser.isBlank()) {
+
+            browser = (browserName == null || browserName.isBlank())
+                    ? ConfigReader.getProperty("browser")
+                    : browserName;
+        }
         boolean headless = Boolean.parseBoolean(ConfigReader.getProperty("headless"));
         switch(browser.toLowerCase().trim()){
 

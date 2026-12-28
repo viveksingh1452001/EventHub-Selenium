@@ -41,4 +41,8 @@ public class BasePage {
         return wait.waitForUrl(routeName);
     }
 
+    public boolean isVisible(WebElement ele){
+        return wait.waitForVisibility(ele).isDisplayed();
+    }
+
 }

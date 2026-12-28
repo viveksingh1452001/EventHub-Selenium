@@ -89,4 +89,8 @@ public class LoginPage extends BasePage {
     public boolean isRegistrationPageDisplayed(){
         return verifyUrl("/register");
     }
+
+    public boolean isLoginPagedisplayed(){
+        return verifyUrl("/login")&& isVisible(signInBtn);
+    }
 }

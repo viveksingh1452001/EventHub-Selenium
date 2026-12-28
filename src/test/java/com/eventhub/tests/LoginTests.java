@@ -1,12 +1,16 @@
 package com.eventhub.tests;
 
 import com.eventhub.base.BaseTest;
+import com.eventhub.dataproviders.TestDataProvider;
 import com.eventhub.factory.DriverFactory;
+import com.eventhub.models.LoginData;
+import com.eventhub.pages.HomePage;
 import com.eventhub.pages.LoginPage;
-import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
-import org.testng.annotations.Optional;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
+import java.sql.Driver;
 
 public class LoginTests extends BaseTest {
     private LoginPage openLoginPage(){
@@ -15,18 +19,37 @@ public class LoginTests extends BaseTest {
         return page;
     }
 
-    @Test(groups={"negative","regression"})
-    public void verifyInvalidEmailToast(){
+    @Test(groups={"smoke","regression"})
+    public void verifySuccessfulLogin(){
+        String email = System.getenv("EVENTHUB_TEST_EMAIL");
+        String password = System.getenv("EVENTHUB_TEST_PASSWORD");
+        LoginPage page = openLoginPage();
+        page.loginUser(email,password);
+        HomePage homePage = new HomePage(DriverFactory.getDriver());
+        Assert.assertTrue(homePage.isUserLoggedIn(),"User login failed");
+    }
+
+    @Test(groups={"negative","regression"}, dataProvider = "invalidCred", dataProviderClass = TestDataProvider.class)
+    public void verifyInvalidEmailCredentials(LoginData data){
        LoginPage page = openLoginPage();
-       page.loginUser("wer@gmail.com","Test@123");
+       page.loginUser(data.email(),data.password());
         Assert.assertEquals(page.getEmailToastError(),"Invalid email or password");
     }
 
-    @Test(groups={"negative","regression"})
-    public void verifyInvalidPasswordToast(){
+
+    @Test(groups={"negative","regression"}, dataProvider = "invalidEmails", dataProviderClass = TestDataProvider.class)
+    public void verifyInvalidEmailFormat(LoginData data){
         LoginPage page = openLoginPage();
-        page.loginUser("gg@gmail.com","Test@123");
-        Assert.assertEquals(page.getPasswordToastError(),"Invalid email or password");
+            page.loginUser(data.email(),data.password());
+            Assert.assertEquals(page.getEmailError(),data.expectedError());
+
+    }
+
+    @Test(groups={"negative","regression"})
+    public void verifyInvalidPasswordFormat(){
+        LoginPage page = openLoginPage();
+        page.loginUser("gg@gmail.com","Test@");
+        Assert.assertEquals(page.getPasswordError(),"Password must be at least 6 characters");
     }
 
     @Test(groups={"negative","regression"})
@@ -58,10 +81,10 @@ public class LoginTests extends BaseTest {
         Assert.assertEquals(page.getPasswordError(),"Password must be at least 6 characters");
     }
 
-    @Test(groups={"ui","regression"})
-    public void verifyPasswordMasking(){
+    @Test(groups={"ui","regression"}, dataProvider = "invalidEmails", dataProviderClass =TestDataProvider.class)
+    public void verifyPasswordMasking(LoginData data){
         LoginPage page = openLoginPage();
-        page.enterPassword("Test@123");
+        page.enterPassword(data.password());
         Assert.assertTrue(page.isPassswordMasked(),"Password is not masked");
     }
 
@@ -70,5 +93,21 @@ public class LoginTests extends BaseTest {
         LoginPage page = openLoginPage();
         page.clickRegister();
         Assert.assertTrue(page.isRegistrationPageDisplayed(),"Registration page is not displayed");
+    }
+
+    @Test(groups={"smoke","positive","regression"})
+    public void verifySuccessfulLogout(){
+        String email = System.getenv("EVENTHUB_TEST_EMAIL");
+        String password = System.getenv("EVENTHUB_TEST_PASSWORD");
+
+        Assert.assertTrue(email!=null && !email.isBlank(),"Email not configured in verifySuccessfulLogout");
+        Assert.assertTrue(password!=null && !password.isBlank(),"Password not configured in verifySuccessfulLogout");
+
+        LoginPage page = openLoginPage();
+        page.loginUser(email,password);
+        HomePage homePage = new HomePage(DriverFactory.getDriver());
+        Assert.assertTrue(homePage.isUserLoggedIn(),"User not loggedIn");
+        homePage.logout();
+        Assert.assertTrue(page.isLoginPagedisplayed(),"Logout failed");
     }
 }

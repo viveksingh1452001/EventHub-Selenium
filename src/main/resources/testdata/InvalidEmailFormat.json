@@ -1,0 +1,58 @@
+[
+  {
+    "email": "invalid-email",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+    "email": "@example.com",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+    "email": "",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+  "email": "",
+  "password": "Test@123",
+  "expectedError": "Enter a valid email"
+  },
+  {
+
+    "email": "testexample.com",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+    "email": "@example.com",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+    "email": "test@",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+    "email": "test@@example.com",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+    "email": "test user@example.com",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+    "email": "   ",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  },
+  {
+    "email": "abcdef",
+    "password": "Test@123",
+    "expectedError": "Enter a valid email"
+  }
+]
