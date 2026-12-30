@@ -13,12 +13,15 @@ import org.testng.annotations.Test;
 import java.sql.Driver;
 
 public class LoginTests extends BaseTest {
+
+
     private LoginPage openLoginPage(){
         LoginPage page = new LoginPage(DriverFactory.getDriver());
         page.goTo();
         return page;
     }
 
+    //--------------------------------------Successful Login---------------------------------------------
     @Test(groups={"smoke","regression"})
     public void verifySuccessfulLogin(){
         String email = System.getenv("EVENTHUB_TEST_EMAIL");
@@ -28,6 +31,8 @@ public class LoginTests extends BaseTest {
         HomePage homePage = new HomePage(DriverFactory.getDriver());
         Assert.assertTrue(homePage.isUserLoggedIn(),"User login failed");
     }
+
+    //-------------------------------Negative Tests---------------------------------------------------------
 
     @Test(groups={"negative","regression"}, dataProvider = "invalidCred", dataProviderClass = TestDataProvider.class)
     public void verifyInvalidEmailCredentials(LoginData data){
@@ -95,6 +100,7 @@ public class LoginTests extends BaseTest {
         Assert.assertTrue(page.isRegistrationPageDisplayed(),"Registration page is not displayed");
     }
 
+    //-------------------------------Successful logout----------------------------------------------------------
     @Test(groups={"smoke","positive","regression"})
     public void verifySuccessfulLogout(){
         String email = System.getenv("EVENTHUB_TEST_EMAIL");

@@ -11,6 +11,8 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class AuthenticationE2ETests extends BaseTest {
+
+    //-------------------------------Verify Authentication-------------------------------------------------------
     @Test(dataProvider = "validRegistrationData", dataProviderClass = TestDataProvider.class,groups={"endtoend","integration","regression"})
     public void verifyCompleteAuthenticationFlow(RegistrationData data){
         RegistrationPage page = new RegistrationPage(DriverFactory.getDriver());
@@ -26,4 +28,6 @@ public class AuthenticationE2ETests extends BaseTest {
         homePage.logout();
         Assert.assertTrue(loginPage.isLoginPagedisplayed(),"logout failed");
     }
+
+
 }
