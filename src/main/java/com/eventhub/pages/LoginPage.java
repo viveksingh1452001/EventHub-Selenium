@@ -68,9 +68,9 @@ public class LoginPage extends BasePage {
             return getText(bannerError);
     }
 
-    public String getPasswordToastError(){
-        return getText(bannerError);
-    }
+    //public String getPasswordToastError(){
+//        return getText(bannerError);
+//    }
 
     public String getEmailError(){
 

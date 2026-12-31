@@ -25,7 +25,7 @@ public class BasePage {
     protected void click(WebElement ele){
         wait.waitForVisibility(ele);
         JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].scrollIntoView({block:'center'});", ele);
+        js.executeScript("arguments[0].scrollIntoView({behavior:'instant',block:'center'});", ele);
         wait.waitForClickability(ele);
     }
 

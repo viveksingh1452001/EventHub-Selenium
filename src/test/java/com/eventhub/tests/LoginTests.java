@@ -24,8 +24,8 @@ public class LoginTests extends BaseTest {
     //--------------------------------------Successful Login---------------------------------------------
     @Test(groups={"smoke","regression"})
     public void verifySuccessfulLogin(){
-        String email = System.getenv("EVENTHUB_TEST_EMAIL");
-        String password = System.getenv("EVENTHUB_TEST_PASSWORD");
+        String email = "Test@gmail.com";
+        String password = "Test@123";
         LoginPage page = openLoginPage();
         page.loginUser(email,password);
         HomePage homePage = new HomePage(DriverFactory.getDriver());
@@ -103,8 +103,8 @@ public class LoginTests extends BaseTest {
     //-------------------------------Successful logout----------------------------------------------------------
     @Test(groups={"smoke","positive","regression"})
     public void verifySuccessfulLogout(){
-        String email = System.getenv("EVENTHUB_TEST_EMAIL");
-        String password = System.getenv("EVENTHUB_TEST_PASSWORD");
+        String email = "Test@gmail.com";
+        String password = "Test@123";
 
         Assert.assertTrue(email!=null && !email.isBlank(),"Email not configured in verifySuccessfulLogout");
         Assert.assertTrue(password!=null && !password.isBlank(),"Password not configured in verifySuccessfulLogout");

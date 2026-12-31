@@ -1,0 +1,7 @@
+<suite name="HomePage Suite" parallel="methods" thread-count="3">
+    <test name="Home page functional test">
+        <classes>
+            <class name="com.eventhub.tests.HomePageTests"/>
+        </classes>
+    </test>
+</suite>

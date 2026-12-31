@@ -1,4 +1,4 @@
-<suite name="Regression suite" parallel="methods" thread-count="6">
+<suite name="Regression suite" parallel="methods" thread-count="3">
     <groups>
         <run>
             <include name="regression"/>
@@ -8,6 +8,7 @@
         <classes>
             <class name="com.eventhub.tests.LoginTests"/>
             <class name="com.eventhub.tests.RegistrationTests"/>
+            <class name="com.eventhub.tests.HomePageTests"/>
         </classes>
     </test>
 </suite>

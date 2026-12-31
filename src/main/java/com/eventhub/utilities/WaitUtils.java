@@ -48,9 +48,9 @@ public class WaitUtils {
         }
     }
 
-    public void waitForPath(String path){
-        //WebDriverWait wait1 = new WebDriverWait(driver,Duration.ofSeconds(10));
-        wait.until(d-> URI.create(d.getCurrentUrl()).getPath().equals(path));
+    public static void waitForPath(WebDriver driver, String path){
+        WebDriverWait wait1 = new WebDriverWait(driver,Duration.ofSeconds(10));
+        wait1.until(d-> URI.create(d.getCurrentUrl()).getPath().equals(path));
     }
 
     public List<WebElement> waitForElements(List<WebElement>elements){

@@ -57,8 +57,15 @@ public class NavigationBar extends BasePage {
     }
 
     public boolean isAdminMenuDisplayed(){
-        clickAdmin();
         return isVisible(manageEvents)&& isVisible(manageBookings);
+    }
+
+    public void clickManageEvent(){
+        click(manageEvents);
+    }
+
+    public void clickManageBookings(){
+        click(manageBookings);
     }
 
     public boolean isUserLoggedIn(){
